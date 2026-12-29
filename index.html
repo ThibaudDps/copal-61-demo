@@ -453,7 +453,7 @@ const NIVEAUX=[
 '#k.......__.C....#',
 '##################'],lamps:[[80,120,90,0],[200,130,70,0]],src:[{x:80,y:122,k:'m',i:1.05}],
   // jonction : d'un côté la lumière de l'infirmerie, de l'autre une porte sans courant
-  circuits:[{v:()=>lvl.fl.lueur?.5*(CALM||hash(floor(time*13),3)>.1||time%6>.8?1:.2):0,L:[[268,128,90]]},{v:()=>lvl.fl.ligne?ligneVa():0,L:[[80,26,120,1.15]]},{v:()=>.42+(CALM?0:.03*sin(time*3)),L:[[84,128,62]]}],ferme:{2:f=>!f.ligne},
+  circuits:[{v:()=>lvl.fl.lueur?.5*(CALM||hash(floor(time*13),3)>.1||time%6>.8?1:.2):0,L:[[268,128,90]]},{v:()=>lvl.fl.ligne?ligneVa():0,L:[[80,26,120,1.15]]},{v:()=>.42+(CALM?0:.03*sin(time*3)),L:[[84,128,62]]}],ferme:{2:f=>!f.ligne,1:f=>!f.lueur},
   deco:[{k:'gravats',x:16,y:116,w:2,b:158},{k:'gravats',x:104,y:142,w:1,b:0},{k:'trouHaut',x:52,y:108,w:3,b:0},{k:'mare',x:56,y:112,w:3,b:0},{k:'gaineBasse',x:144,y:96,w:2,b:162}],objets:[{x:80,y:22,r:19,ic:'lire',si:f=>!f.ligne,dit:'Pas de courant ici non plus.',b:[64,-6,96,14]},{x:98,y:122,r:12,ic:'lire',dit:'C’est mon sang.',b:[90,112,106,126]}]},
  inf:{lieu:'Bâtiment A, infirmerie',vue:235,art:'soins',matiere:(x,y)=>((x>>4)+(y>>4))%2?'b':null,map:[
 '##############',
@@ -1363,7 +1363,7 @@ function traverser(k){if(NV.nues===k)return glisser(k);if(NV.id==='en1'&&k==='2'
   if(R&&!ra.abs){const d=hypot(ra.x-pl.x,ra.y-pl.y),ch=hot(),tr=stalk()||ra.st==='look'||ra.st==='sniff';ra.p=NV.id;loin();
     if(!menace())ra.tour=1e9;else if(ch){ra.pour={t:1.8+d/112,ch:true};sfx.thud()}else if(tr&&rnd()<.6)ra.pour={t:rnd(5,9),ch:false};else ra.tour=rnd(10,18)}
   lvl.par=p;poser(MO().pieces[id]);placer(p);if(fuite||id==='fui'){loin();fuite=id==='fui'?{t:0,l:[0,0,0,0]}:null}face=null;PORTES[p].o=1;noir=1;rings=[];parts=[];hist=[];exp=0;if(NV.nues!==p)sfx.porte();
-  if(!NV.couloir){if(ra.pour&&ra.p===NV.id)ra.pour=null,poserRa('look');else if(ra.pour)ra.pour.t=max(ra.pour.t,ra.pour.ch?2.1:4);else if(ra.p===NV.id)poserRa('patrol')}else ra.att=MO().lot?1e9:12;
+  if(MO().lot){ra.pour=null;ra.p=null}else if(!NV.couloir){if(ra.pour&&ra.p===NV.id)ra.pour=null,poserRa('look');else if(ra.pour)ra.pour.t=max(ra.pour.t,ra.pour.ch?2.1:4);else if(ra.p===NV.id)poserRa('patrol')}else ra.att=MO().lot?1e9:12;
   computeVis(pl.x,pl.y,NV.vue-25);vis.set(visT);cam=[pl.x-LOW[0]/2,pl.y-LOW[1]/2];if(PW<=LOW[0])cam[0]=(PW-LOW[0])/2;cam[1]=cadreY(pl.y-LOW[1]*(base[1]>base[0]?.43:.47),LOW[1]);sauver()}
 /* il était déjà dans la pièce : le plus loin possible de la porte par où on entre */
 function poserRa(st){let b=null;for(let i=0;i<60;i++){const x=rnd(24,PW-24),y=rnd(36,PH-24),d=hypot(x-pl.x,y-pl.y)+(los(x,y,pl.x,pl.y)?0:50);if(!boxFree(x,y,9,7)||!path(x,y,pl.x,pl.y).length)continue;if(!b||d>b[0])b=[d,x,y]}
@@ -1387,7 +1387,7 @@ function portes(dt){for(const k in PORTES){const q=PORTES[k],pr=hypot(q.x-pl.x,q
 /* ---- premier lot ---- */
 let att=null,face=null,plan=null,gaine=null,lect=null,mort=null,ronron=0,goutte=[0,0];
 const menace=()=>pl.tenue||!!lvl.fl?.blesse;
-function reprendreLot(){att=face=gaine=mort=siege=rep=fuite=null;soin_=choc=drap=0;ecr=[0,0,0,0];lvl.pt=null;pl.tenue=false;pl.z=0;loin();ra.tour=1e9;ra.pour=null;ra.p='vs1';if(sauve){lvl.fl={...sauve.fl};lvl.tenue=sauve.tn;pl.tenue=sauve.tn;poser(MO().pieces[sauve.id]);pl.x=sauve.x;pl.y=sauve.y;pl.yaw=sauve.yaw;muffle(mal()?.5:false);if(NV.id==='vs1'&&pl.tenue){if(lvl.fl.photo)entrer();else face={e:'photo',t:0}}if(NV.id==='fui')fuite={t:0,l:[0,0,0,0]}}else{lvl.fl={};lvl.sang={};poser(MO().pieces[MO().debut])}if(MO().chap2){pl.tenue=lvl.tenue=true;lvl.fa=null}}
+function reprendreLot(){att=face=gaine=mort=siege=rep=fuite=null;soin_=choc=drap=0;ecr=[0,0,0,0];lvl.pt=null;pl.tenue=false;pl.z=0;loin();ra.tour=1e9;ra.pour=null;ra.p=null;if(sauve){lvl.fl={...sauve.fl};lvl.tenue=sauve.tn;pl.tenue=sauve.tn;poser(MO().pieces[sauve.id]);pl.x=sauve.x;pl.y=sauve.y;pl.yaw=sauve.yaw;muffle(mal()?.5:false);if(NV.id==='vs1'&&pl.tenue){if(lvl.fl.photo)entrer();else face={e:'photo',t:0}}if(NV.id==='fui')fuite={t:0,l:[0,0,0,0]}}else{lvl.fl={};lvl.sang={};poser(MO().pieces[MO().debut])}lvl.hemo=0;lvl.sourd=0;if(NV.id==='cha'&&lvl.fl.blesse&&!lvl.fl.lueur&&!lvl.fl.soin){lvl.eveil=sauve;att={k:'reveil',t:NOIR+1.6,sol:1};choc=.8}if(MO().chap2){pl.tenue=lvl.tenue=true;lvl.fa=null}}
 const SENSU={};
 function apresPose(){if(SENSU[NV.id])NV.ferme=SENSU[NV.id];}
 const objet=()=>{if(!NV.objets||pl.hid||att||face)return null;let m=null,b=1;for(const o of NV.id==='en1'?[...NV.objets,...CARESSES]:NV.objets){const d=hypot(pl.x-o.x,pl.y-o.y)/o.r;if(d<b&&(!o.si||o.si(lvl.fl))){b=d;m=o}}return m};
@@ -1412,7 +1412,7 @@ let nt_=null;
 function noteDe(o){if(nt_?.o===o){if(nt_.n<o.dit.length){nt_.n=o.dit.length-1;nt_.u=99}else taire();return}note(o.dit,o)}
 function note(T,o=null){const p=T.indexOf('|');nt_={T:T.replace('|',''),p:p<0?1e9:p,o,u:0,n:0,fin:0,x:pl.x,y:pl.y};$('dit').textContent='';$('dit').hidden=false}
 function taire(){if(!nt_)return;nt_=null;if(!cin.on)$('dit').hidden=true}
-function noter(dt){const q=nt_;if(!q)return;q.u+=dt;const n=CALM||q.pj?q.T.length:min(q.T.length,floor(q.u*46<q.p?q.u*46:max(q.p,(q.u-1)*46)));if(n!==q.n){q.n=n;const c=q.T[n-1];if(c==='\n')sfx.retour();else if(c!==' '&&n%2)sfx.frappe();const r=document.createElement('span');r.style.opacity=0;r.textContent=q.T.slice(n);$('dit').replaceChildren(q.T.slice(0,n),r)}
+function noter(dt){const q=nt_;if(!q)return;q.u+=dt;const n=CALM||q.pj?q.T.length:min(q.T.length,floor(q.u*(q.v||46)<q.p?q.u*(q.v||46):max(q.p,(q.u-1)*46)));if(n!==q.n){q.n=n;const c=q.T[n-1];if(c==='\n')sfx.retour();else if(c!==' '&&n%2)sfx.frappe();const r=document.createElement('span');r.style.opacity=0;r.textContent=q.T.slice(n);$('dit').replaceChildren(q.T.slice(0,n),r)}
   if(n>=q.T.length&&(q.fin+=dt)>(q.o&&hypot(pl.x-q.x,pl.y-q.y)>70?.6:2.2+q.T.length*.035))taire()}
 let luA=0;
 function fermer(){if(!lect||performance.now()-luA<350)return;const l=lect;lect=null;taire();$('doc').hidden=true;burst(.1,1500,.7,.15);ui();if(l==='tableau')lvl.fl.panneau=1;if(l==='carnet1'&&!lvl.fl.page1){lvl.fl.page1=1;note('C’est l’écriture d’Elías.');sauver()}if(l==='mouvements'&&!lvl.fl.nov){lvl.fl.nov=1;note('Plus rien après novembre 1997.\nLa dernière lettre de mon frère\ndate du même mois.')}if(l==='photo'){lvl.fl.photo=true;sauver();entrer()}}
@@ -1459,12 +1459,26 @@ function attaque(dt){const o=att.t;att.t+=dt;const t=att.t,h=c=>o<c&&t>=c;pl.v=0
     if(hypot(pl.x-TROU[0],pl.y-TROU[1])<8)return tomber()}}
 function trappeOuvre(){lvl.fl.trappe=true;lvl.tt=time;contacteur(TROU[0]);sfx.porte();burst(.5,300,3,.5,-.5,.1,'bandpass',140);secousse=max(secousse,1.5)}
 /* la chute : le noir, l'impact, puis des heures */
-function tomber(){siege=null;loin();ra.p='bou';drap=0;sfx.coup();burst(.7,260,.8,.5,0,0,'bandpass',90);poser(MO().pieces.cha);pl.x=80;pl.y=128;pl.yaw=-PI/2;pl.v=0;pl.z=0;lvl.par=null;rings=[];parts=[];hist=[];exp=0;noir=1;att={k:'reveil',t:0,sol:1};choc=max(choc,.8);computeVis(pl.x,pl.y,NV.vue-25);vis.set(visT);cam=[pl.x-LOW[0]/2,cadreY(pl.y-LOW[1]*(base[1]>base[0]?.43:.47),LOW[1])];sauver()}
-const NOIR=9.8;
-function reveil(t,h,dt){if(t<NOIR)noir=1;choc=max(choc,.5);if(h(.35)){sfx.thud();sfx.casse();secousse=5}
-  for(const[c,T,d]of[[1.3,'Tout mon corps me fait mal.',2.1],[4,'J’ai du mal à croire\nce que je viens de vivre.',2.4],[7,'Était-ce vraiment\nce que je crois ?',9]]){if(h(c)){note(T);nt_.fin=-1e9}if(h(c+d))taire()}if(h(NOIR-.35))taire();
-  if(h(NOIR)){muffle(.5);sfx.gasp();glitch=.5;for(let i=0;i<26;i++)parts.push({x:80+rnd(-22,22),y:124+rnd(-8,14),z:rnd(20,90),vx:rnd(-3,3),vy:0,vz:rnd(-30,10),s:1,c:'#a8a8a0'})}
-  if(t>NOIR)noir=max(noir,1-(t-NOIR)*.7);if(h(NOIR+2)){lvl.fl.lueur=1;lvl.tq=time;contacteur(264);sauver()}if(h(NOIR+2.3)){att.sol=0;pl.cr=1.75;sfx.tissu();sfx.gasp()}if(t>NOIR+2.3)pl.cr=max(.3,1.75-(t-NOIR-2.3)*.85);if(h(NOIR+4))att=null}
+function tomber(){siege=null;loin();ra.p='bou';drap=0;sfx.coup();burst(.7,260,.8,.5,0,0,'bandpass',90);poser(MO().pieces.cha);pl.x=80;pl.y=128;pl.yaw=-PI/2;pl.v=0;pl.z=0;lvl.par=null;rings=[];parts=[];hist=[];exp=0;noir=1;att={k:'reveil',t:0,sol:1};choc=max(choc,.8);computeVis(pl.x,pl.y,NV.vue-25);vis.set(visT);cam=[pl.x-LOW[0]/2,cadreY(pl.y-LOW[1]*(base[1]>base[0]?.43:.47),LOW[1])];lvl.hemo=0;sauver();lvl.eveil=sauve}
+const NOIR=10.95,LEVE=NOIR+3.6,DIT=NOIR+5.8,OUVRE=DIT+1.75+1.5;
+/* le noir s'entend : le cœur d'abord, un souffle court, puis la ventilation et une tôle, loin */
+function sonNoir(t,h,dt){if(h(.6)){muffle(true);att.c=1.2}if((att.c=(att.c??.6)-dt)<0&&t<LEVE){att.c=lerp(1.75,1.15,clamp(t/NOIR,0,1));sfx.heart(lerp(1,.45,clamp((t-NOIR)/4,0,1)))}
+  if((att.r=(att.r??2.4)-dt)<0&&t<LEVE){att.r=3.3;burst(1,300,.8,.5,0,0,'bandpass',170);burst(1.2,210,.8,.38,0,1.25,'bandpass',120)}
+  if((att.w=(att.w??3)-dt)<0){att.w=.5;burst(1.1,95,1,.5*clamp((t-3)/6,0,1),0,0,'lowpass')}
+  if(h(9.7)){burst(1.6,150,3,.8,.5,0,'bandpass',90);burst(.4,70,1,.9,.5,1.1,'lowpass')}
+  if(h(NOIR)&&AC)for(const f of[tomb.frequency,tomb.t2.frequency])f.setTargetAtTime(1500,AC.currentTime,1.6)}
+/* tant qu'il ne s'est pas soigné, il se vide : 30 s sans bouger, 2 minutes s'il avance ou s'il lit. Rien ne l'écrit : la vue baisse, le cœur ralentit et s'éloigne */
+const FIGE=30,DEBOUT=120;
+function saigner(dt){if(!mal()||att||soin_>0){return}const v=pl.v>4||nt_&&!$('dit').hidden;lvl.hemo=(lvl.hemo||0)+dt/(v?DEBOUT:FIGE);const u=lvl.hemo,k=clamp((u-.3)/.7,0,1);
+  lvl.pouls=(lvl.pouls??1)-dt;if(lvl.pouls<0){lvl.pouls=lerp(.85,2.1,k);lvl.bat=time;sfx.heart(lerp(.35,1,min(1,k*2.5))*(1-k*.35))}
+  if(k>0){const b=Math.exp(-(time-(lvl.bat??-9))*2.2);noir=max(noir,k**1.3*(CALM?.62:.74-.26*b)+dt*2.6);if(k>.55&&!lvl.sourd){lvl.sourd=1;muffle(true)}}
+  if(u>=1){att={k:'fin',t:0,sol:0};taire();sfx.gasp();inp.low=false}}
+/* il s'effondre, encore deux battements, et plus rien */
+function expirer(t,h){pl.cr=min(1.75,t*2.4);const D=.7;if(h(D)){att.sol=1;sfx.thud();sfx.tissu();secousse=max(secousse,1.5)}if(h(1.5))sfx.heart(.6);if(h(3.3))sfx.heart(.35);noir=clamp(max(noir,.6+(t-.6)*.2),0,1);if(t>4.3){noir=1;deaths++;finish(false)}}
+function reveil(t,h,dt){if(att.k==='fin')return expirer(t,h);sonNoir(t,h,dt);if(t<NOIR)noir=1;choc=max(choc,.5);if(h(.35)){sfx.thud();sfx.casse();secousse=5}
+  for(const[c,T,d]of[[1.3,'Tout mon corps me fait mal.',2.1],[4,'J’ai du mal à croire\nce que je viens de vivre.',2.4],[7,'Était-ce vraiment\nce que je crois ?',9]]){if(h(c)){note(T);nt_.fin=-1e9}if(h(c+d))taire()}if(h(9.45))taire();
+  if(h(NOIR)){for(let i=0;i<26;i++)parts.push({x:80+rnd(-22,22),y:124+rnd(-8,14),z:rnd(20,90),vx:rnd(-3,3),vy:0,vz:rnd(-30,10),s:1,c:'#a8a8a0'})}
+  if(t>=NOIR){const k=clamp((t-NOIR)/5,0,1);noir=max(noir,1-k*k*(3-2*k)+(CALM?0:.07*sin(k*PI)*sin(t*2.1)))}if(h(DIT)){note('Il faut que je trouve\nde quoi me soigner.');nt_.v=24}if(h(OUVRE)){lvl.fl.lueur=1;sfx.porte();lvl.tq=time;contacteur(264);sauver()}if(h(LEVE)){att.sol=0;pl.cr=1.75;sfx.tissu();sfx.gasp()}if(t>LEVE)pl.cr=max(.3,1.75-(t-LEVE)*.85);if(h(OUVRE+.4)){att=null;lvl.hemo=0;lvl.pouls=1;lvl.sourd=0}}
 /* infirmerie : tant qu'il ne s'est pas soigné, il boite et sa vue se ferme */
 const mal=()=>!!lvl?.fl?.blesse&&!lvl.fl.soin&&MO()?.lot;let soin_=0;
 function soigner(){soin_=3.2;sfx.locker();inp.low=false;note('Périmés depuis 1999.\nÇa fera l’affaire.')}
@@ -1545,7 +1559,7 @@ function scenario(dt){if(lvl.fl.c7===1&&NV.id==='vs1'&&(lvl.c7t=(lvl.c7t??0)-dt)
   // dans la gaine du plafond, quelque chose traverse le hall
   if(gaine){const o=gaine.t;gaine.t+=dt;if(gaine.t>0){const n=floor(gaine.t/.42);if(n!==floor(max(0,o)/.42)&&n<(gaine.y?8:9)){const x=(gaine.y?26:40)+n*24;if(gaine.y)sfx.pas(.5);sfx.gaine((x-pl.x)/140);secousse=max(secousse,.7);for(let i=0;i<7;i++)parts.push({x:x+rnd(-7,7),y:(gaine.y||96)+rnd(-5,5),z:rnd(50,70),vx:0,vy:0,vz:0,s:1,c:'#b0b0b0'})}if(gaine.t>5){gaine=null;f.gaine=true}}}
   if(NV.id==='vs1'&&!f.lamb&&!pl.tenue&&!att&&noir<.1){f.lamb=1;note('Mes vêtements sont en lambeaux,\nil faut que je les change.')}
-  if(NV.id==='bou')projecteurs(dt);
+  saigner(dt);if(NV.id==='bou')projecteurs(dt);
   choc=max(0,choc-dt/7);if(mal())choc=max(choc,.34+.12*sin(time*1.1));
   if(NV.id==='cha'&&f.ligne&&!f.haut&&!att&&pl.x<232){f.haut=1;gaine={t:-.2,y:122}}
   if(NV.id==='vs1'&&!f.dv&&!att&&hypot(pl.x-PORTES[1].x,pl.y-PORTES[1].y)>34){f.dv=1;sfx.porte();sfx.locker()}
@@ -1989,7 +2003,7 @@ function present(){
   const d=hypot(ra.x-pl.x,ra.y-pl.y),playing=mode==='play'&&!kill,prox=playing?.03+tape*(.3+.05*sin(time*7)):kill&&mode==='play'?.05+kill.bites*.03:mode==='menu'&&plan?.v?.1:.03;
   const f1=(n,x)=>gl.uniform1f(U(n),x),f2=(n,x,y)=>gl.uniform2f(U(n),x,y);
   f2('lo',...LOW);f2('cam',round(cam[0]*Z)/Z,round(cam[1]*Z)/Z);f2('wd',PW,PH);f2('rs',cv.width,cv.height);f1('cm',mode==='menu'?1:0);mode==='menu'?f2('ey',-9,-9):f2('ey',(pl.x-cam[0])/LOW[0],(pl.y-cam[1])/LOW[1]);f1('t',kill?.pause?5+time%1.7:time%600);f1('Z',Z);
-  f1('gz',(prox+glitch)*(CALM||!REG.vhs?.3:1));f1('al',alarm>0?(CALM?1.2:.9+.6*sin(time*6)):.75);f1('hid',pl.hid&&playing?1:0);f1('dang',playing?max(exp,mal()?.62+(CALM?0:.16*sin(time*4.2)):0,choc):kill?.8:0);{const o=mode==='menu'&&!plan?.v;f1('fx',o?1:0);f1('dy',o||NV.jour?1:0);f1('ab',o?.4:NV.amb||1)}f1('md',mode==='dead'?1:mode==='win'?2:0);
+  f1('gz',(prox+glitch)*(CALM||!REG.vhs?.3:1));f1('al',alarm>0?(CALM?1.2:.9+.6*sin(time*6)):.75);f1('hid',pl.hid&&playing?1:0);f1('dang',playing?max(exp,mal()?.62+.3*(lvl.hemo||0)+(CALM?0:.16*sin(time*4.2)):0,choc):kill?.8:0);{const o=mode==='menu'&&!plan?.v;f1('fx',o?1:0);f1('dy',o||NV.jour?1:0);f1('ab',o?.4:NV.amb||1)}f1('md',mode==='dead'?1:mode==='win'?2:0);
   const n=time%7;f1('fl',CALM?.9:n<.09||n>.2&&n<.26||n>3.1&&n<3.2?.25:.95);f1('ps',kill?.pause||mode==='rewind'?1:0);f1('kl',kill?.down?.88:0);
   const P=[0,1,2].map(i=>fuses[i].on?[fuses[i].x,fuses[i].y,1.5*pulse(i)]:[0,0,0]);if(lvl.nid&&got<3)P[0]=[lvl.nid[0]+4,lvl.nid[1],.55*pulse(0)];P.push(doorOpen?[DX,36,2.2]:alarm>=0?[DX,36,.5+.5*(1-alarm/OUV)]:fin>=0?[...NV.pad,.8+.5*pulse(0)]:got===3?[boxP[0],boxP[1]+12,1.5*pulse(0)]:lvl.got0?[boxP[0],boxP[1]+12,.5*pulse(0)]:[0,0,0],[0,0,0]);if(rep&&mode==='play'&&!kill?.down)P[0]=rep.g?[rep.x+cos(time*5)*(CALM?0:19),rep.y+sin(time*5)*(CALM?0:12),1.5]:[rep.x,rep.y,rep.k?1.1:(rep.f||1.5)*pulse(0)];if(rep?.q&&mode==='play'){const u=time-(lvl.tq??-9),k=u<.9&&!CALM?(hash(floor(u*17),6)>.5?1:.1):1;P[0][2]=2.2*k;P[1]=[220,126,1*k];P[2]=[176,150,.16*k]}const der=rep?.r&&mode==='play';if(der){P[1]=[56,4,1.25*pulse(0)];P[2]=[92,58,.8*pulse(0)]}{const p=der&&props.find(p=>p.k==='pilier');gl.uniform4f(U('pm'),44,14,84,100);gl.uniform1f(U('pk'),p?clamp(((p.a??1)-.3)/.7,0,1):0)}gl.uniform3fv(U('pt'),P.flat());{const on=alarm>=0&&mode==='play'&&!kill?.down;gl.uniform3f(U('ne'),...(on?pw:[0,0,0]));f2('dr',DX,30);f2('gy',time*4%TAU,on?(CALM?.35:1.5):0)}
   {const n=performance.now(),dt=min(.05,(n-(docu.n||n))/1000);docu.n=n;const o=poserFeuille(dt);gl.uniform1f(U('dq'),o?docu.e:0);if(o){gl.activeTexture(gl.TEXTURE6);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,FEU)}}
@@ -2476,7 +2490,7 @@ function guider(){const G=$('gui'),n=performance.now(),d=min(.1,(n-gui.n)/1000);
   if(on){const[x,y]=gui.p||[gui.x,gui.y];G.style.left=clamp(x,62,w-62)+'px';G.style.top=clamp(y,62,h-62)+'px'}}
 /* un tap avant le premier pas ne fait rien d'autre que montrer le geste, sous le doigt */
 function guiderIci(q){if(!aMontrer())return false;gui.p=[q.x,q.y];const i=$('gui').firstChild;i.style.animation='none';void i.offsetWidth;i.style.animation='';return true}
-const taper1=()=>{if(att?.k&&mode==='play'&&nt_&&nt_.n>=nt_.T.length&&att.t<NOIR-.4){att.t=att.t<3.4?3.38:att.t<6.4?6.38:NOIR-.4;return}if(mode!=='play'||kill||lect||pl.hid)return;if(!vise()&&(fuite||siege||face||NV.passage&&!NV.id))return;act()};
+const taper1=()=>{if(att?.k){if(att.k==='reveil'&&mode==='play'&&nt_&&nt_.n>=nt_.T.length&&att.t<9.3)att.t=att.t<3.4?3.38:att.t<6.4?6.38:9.4;return}if(mode!=='play'||kill||lect||pl.hid)return;if(!vise()&&(fuite||siege||face||NV.passage&&!NV.id))return;act()};
 const voirPad=()=>{const p=$('pad');p.style.left=po[0]+'px';p.style.top=po[1]+'px';p.hidden=false};
 addEventListener('pointerdown',e=>{if(mode!=='play'||kill||e.target.closest?.('button,#clav'))return;doigts.set(e.pointerId,{x:e.clientX,y:e.clientY,t:performance.now(),m:0});if(padId!==null)return;padId=e.pointerId;po=[e.clientX,e.clientY];stick(e);if(pl.hid||pl.fern){inp.hold=true}setTimeout(()=>{if(padId===e.pointerId&&mode==='play')voirPad()},170)});
 addEventListener('pointermove',e=>{const q=doigts.get(e.pointerId);if(q)q.m=max(q.m,hypot(e.clientX-q.x,e.clientY-q.y));if(e.pointerId===padId){stick(e);if(q&&q.m>9&&$('pad').hidden)voirPad();if(q&&q.m>30)inp.hold=false}});
@@ -2563,7 +2577,7 @@ addEventListener('keydown',e=>{if(!plan&&mode==='menu'&&!e.repeat&&/^Arrow(Left|
 {const pan=o=>{$('mt').hidden=o;$('mo').hidden=!o;$(o?'oson':'opt').focus({preventScroll:true})},b=(id,f)=>$(id).addEventListener('click',()=>{audio();f();regler()});
 b('new',()=>{$('new').blur();dep===6?embarquer():suivre(dep)});b('c2',()=>{$('c2').blur();sauve=null;suivre(7)});b('opt',()=>pan(true));b('ret',()=>pan(false));b('oson',()=>REG.son=(REG.son+2)%3);b('ovhs',()=>REG.vhs^=1);const chs=o=>{$('mt').hidden=o;$('mc').hidden=!o;$(o?'c1':'chs').focus({preventScroll:true})};b('chs',()=>chs(true));b('rec2',()=>chs(false));for(const k of['c1','c2'])$(k).addEventListener('click',()=>window.setTimeout(()=>{$('mc').hidden=true;$('mt').hidden=false},1500));b('c1',()=>{$('c1').blur();sauve=null;embarquer()});regler()}
 $('play').addEventListener('click',()=>niv===6?embarquer():begin());addEventListener('pointerdown',suite);addEventListener('keydown',e=>{if(!e.repeat)suite()});$('bd').addEventListener('click',()=>{audio();sfx.stat(.3,.12);menu(ORDRE[(ORDRE.indexOf(niv)+1)%ORDRE.length])});
-$('again').addEventListener('click',()=>{audio();$('again').blur();if(chap){chap=0;noir=0;$('eb').style.display='';sauve=null;return menu(6)}if(mode==='win'){const n=NV.ancien?1:niv===3?6:niv+1;return n===6?menu(6):suivre(n)};if(hist.length<6){reset(false);mode='play';return ui()}kill=null;Z=1;mode='rewind';rew=1.3;parts=[];ui()});
+$('again').addEventListener('click',()=>{audio();$('again').blur();if(chap){chap=0;noir=0;$('eb').style.display='';sauve=null;return menu(6)}if(mode==='win'){const n=NV.ancien?1:niv===3?6:niv+1;return n===6?menu(6):suivre(n)};if(att?.k==='fin'){sauve=lvl.eveil;if(lvl.sang)for(const k of['cha','inf'])delete lvl.sang[k];att=null;lvl.hemo=0;noir=.2}if(hist.length<6){reset(false);mode='play';return ui()}kill=null;Z=1;mode='rewind';rew=1.3;parts=[];ui()});
 addEventListener('resize',sizeUp);
 addEventListener('blur',()=>{keys.clear();inp.hold=false;readKeys()});
 let last=0,paused=false;

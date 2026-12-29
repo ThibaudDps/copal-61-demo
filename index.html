@@ -389,7 +389,7 @@ const NIVEAUX=[
  hal:{lieu:'Bâtiment A, accueil du personnel',hall:true,marbre:true,vue:235,map:[
 '########44########',
 '#................#',
-'#..G.Y........k..#',
+'#..G..........k..#',
 '#................#',
 '#..##........##..#',
 '#..##........##..#',
@@ -407,11 +407,11 @@ const NIVEAUX=[
 '########11########'],lamps:[[144,128,170,0],[144,250,110,0],[40,130,90,0],[250,60,95,0],[140,50,95,0],[250,215,80,0]],
   // dans le noir : la lune par la verrière crevée, sur la vitrine et dans le coin du générateur
   src:[{x:144,y:122,k:'m',i:.75},{x:78,y:40,k:'m',i:1.15}],
-  circuits:[{t:2.6,L:[[60,58,150]]},{t:4.4,L:[[144,122,190,1.05],[150,216,130,.75],[145,176,46,1.1]]},{t:6,casse:7.3,L:[[64,196,170]]},{t:8,L:[[236,72,130,.8],[240,140,160,1.05],[232,216,110,.6]]}],
+  circuits:[{t:.9,L:[[60,58,150]]},{t:1.7,L:[[144,122,190,1.05],[150,216,130,.75],[145,176,46,1.1]]},{t:2.4,casse:3.4,L:[[64,196,170]]},{t:3,L:[[236,72,130,.8],[240,140,160,1.05],[232,216,110,.6]]}],
   tubes:[[60,58,0],[144,96,1],[64,196,2],[236,124,3]],
-  deco:[...[[48,64],[208,64],[48,176],[208,176]].map(([x,y])=>({k:'pilier',x,y,w:2,b:y+32})),{k:'vitrine',x:112,y:112,w:4,b:144},{k:'comptoir',x:96,y:160,w:6,b:177},{k:'groupe',x:48,y:32,w:1,b:47},{k:'ecran',x:80,y:32,w:1,b:49},{k:'affiche',x:78,y:-3,w:2,b:2},{k:'banc',x:16,y:112,w:1,b:159,v:1},{k:'bureau',x:16,y:240,w:3,b:256},{k:'barricade',x:240,y:224,w:2,b:257},{k:'bidon',x:224,y:32,w:1,b:47},{k:'papiers',x:196,y:226,w:1,b:0},{k:'manteau',x:104,y:150,w:1,b:178},{k:'tasse',x:168,y:154,w:1,b:178}],
+  deco:[...[[48,64],[208,64],[48,176],[208,176]].map(([x,y])=>({k:'pilier',x,y,w:2,b:y+32})),{k:'vitrine',x:112,y:112,w:4,b:144},{k:'comptoir',x:96,y:160,w:6,b:177},{k:'groupe',x:48,y:32,w:1,b:47},{k:'affiche',x:78,y:-3,w:2,b:2},{k:'banc',x:16,y:112,w:1,b:159,v:1},{k:'bureau',x:16,y:240,w:3,b:256},{k:'barricade',x:240,y:224,w:2,b:257},{k:'bidon',x:224,y:32,w:1,b:47},{k:'papiers',x:196,y:226,w:1,b:0},{k:'manteau',x:104,y:150,w:1,b:178},{k:'tasse',x:168,y:154,w:1,b:178}],
   ferme:{1:f=>f.gene,2:f=>!f.cour,3:()=>true,4:()=>true},
-  objets:[{x:56,y:54,r:26,ic:'main',si:f=>!f.gene,fait:()=>lancer(),b:[46,27,66,50]},{x:88,y:56,r:17,ic:'main',si:f=>f.gene,fait:()=>regarder(),b:[80,16,98,47]},{x:94,y:24,r:19,ic:'lire',si:()=>clairA(2.8),doc:'services',b:[78,-3,110,14]},{x:94,y:24,r:19,ic:'lire',si:()=>!clairA(2.8),dit:SOMBRE,b:[78,-3,110,14]},{x:176,y:186,r:15,ic:'lire',si:()=>clairA(4.6),doc:'ferry',b:[160,151,177,165]},{x:176,y:186,r:15,ic:'lire',si:()=>!clairA(4.6),dit:SOMBRE,b:[160,151,177,165]},{x:145,y:188,r:18,ic:'lire',si:()=>clairA(4.6),doc:'poste',b:[137,142,153,154]},{x:110,y:188,r:16,ic:'lire',si:()=>clairA(4.6),dit:'Le café a séché dans la tasse.\nPersonne n’a repris son manteau.',b:[97,148,116,168]},{x:204,y:232,r:17,ic:'lire',si:()=>clairA(6),dit:'« Horizon.\nLe passé a de l’avenir. »\nOn avait la même au village.',b:[190,218,222,248]},{x:256,y:184,r:20,ic:'lire',si:()=>clairA(6),dit:'Le nom a été gratté.\nIl reste un dessin d’enfant.',b:[240,138,272,175]},{x:42,y:234,r:26,ic:'lire',si:()=>clairA(6),dit:'Les tiroirs ont été vidés.\nLes stylos sont restés.',b:[16,233,64,256]},{x:230,y:240,r:19,ic:'lire',si:()=>clairA(6),dit:'Tout est poussé contre la porte.\nDe ce côté-ci.',b:[237,202,271,254]},{x:232,y:54,r:19,ic:'lire',si:()=>clairA(6),dit:'Des classeurs brûlés.\nLes anneaux n’ont pas fondu.',b:[224,28,240,48]}]},
+  objets:[{x:56,y:54,r:26,ic:'main',si:f=>!f.gene,fait:()=>lancer(),b:[46,27,66,50]},{x:94,y:24,r:19,ic:'lire',si:()=>clairA(2.8),doc:'services',b:[78,-3,110,14]},{x:94,y:24,r:19,ic:'lire',si:()=>!clairA(2.8),dit:SOMBRE,b:[78,-3,110,14]},{x:176,y:186,r:15,ic:'lire',si:()=>clairA(4.6),doc:'ferry',b:[160,151,177,165]},{x:176,y:186,r:15,ic:'lire',si:()=>!clairA(4.6),dit:SOMBRE,b:[160,151,177,165]},{x:145,y:188,r:18,ic:'lire',si:()=>clairA(4.6),doc:'poste',b:[137,142,153,154]},{x:110,y:188,r:16,ic:'lire',si:()=>clairA(4.6),dit:'Le café a séché dans la tasse.\nPersonne n’a repris son manteau.',b:[97,148,116,168]},{x:204,y:232,r:17,ic:'lire',si:()=>clairA(6),dit:'« Horizon.\nLe passé a de l’avenir. »\nOn avait la même au village.',b:[190,218,222,248]},{x:256,y:184,r:20,ic:'lire',si:()=>clairA(6),dit:'Le nom a été gratté.\nIl reste un dessin d’enfant.',b:[240,138,272,175]},{x:42,y:234,r:26,ic:'lire',si:()=>clairA(6),dit:'Les tiroirs ont été vidés.\nLes stylos sont restés.',b:[16,233,64,256]},{x:230,y:240,r:19,ic:'lire',si:()=>clairA(6),dit:'Tout est poussé contre la porte.\nDe ce côté-ci.',b:[237,202,271,254]},{x:232,y:54,r:19,ic:'lire',si:()=>clairA(6),dit:'Des classeurs brûlés.\nLes anneaux n’ont pas fondu.',b:[224,28,240,48]}]},
  bou:{lieu:'Bâtiment A, documentation',vue:235,art:'boutique',matiere:(x,y)=>x>70&&x<154&&y>96?(x<74||x>150?'j':'r'):vno(x/20,y/16)>.7?'v':null,map:[
 '##############',
 '#............#',
@@ -1239,7 +1239,7 @@ const action=()=>lvl.cine||lvl.car?'':pl.hid?'out':pres()?NV.sept&&(lvl.fl.c7||0
 /* ce que le regard accroche, et ce qu'on peut y faire */
 const PICTO={sous:'1111111111111,1111111111111,0000000000000,0000001000000,0000001100000,1111111110000,1111111111000,1111111110000,0000001100000,0000001000000',lire:'00011111000,01100000110,10001110001,10011011001,10001110001,01100000110,00011111000',hide:'00001111111,00000000001,00010000001,00011000001,11111100001,00011000001,00010000001,00000000001,00001111111',main:'00010100000,00010101000,00010101010,00010101010,10010101010,11011111110,01111111110,00111111110,00011111100,00001111000',souffle:'000001000000,000001000000,001101011000,011101011100,111101011110,111101011110,111000001110,110000000110'};for(const k in PICTO)PICTO[k]=PICTO[k].split(',');
 const vise=()=>{if(lvl.cine||lvl.car||face||att||plan||mort||soin_>0)return null;if(pres()&&NV.sept&&lvl.fl.c7===1)return null;if(pres()){const x=NV.vest[0]*T,y=NV.vest[1]*T;return{b:[x,y-18,x+16,y+16],i:NV.sept&&!lvl.fl.c7?'lire':'main'}}const o=objet();if(o)return o.b?{b:o.b,i:o.ic}:null;const p=NV.bas;if(p&&!pl.sous&&pl.y>p[1]&&pl.x>p[0]-42&&pl.x<p[2]+42)return{b:p,i:'sous',g:pl.x>p[0]+16};const q=nearSpot();return q?{b:[q.x-q.w,q.y-(q.t==='L'?29:20),q.x+q.w,q.y+8],i:'hide'}:null};
-function act(){if(mode!=='play'||lvl.cine||lvl.car||kill||pl.hab>0||soin_>0)return;const a=action();if(att||plan||mort||face&&face.e!=='releve')return;if(pres()&&NV.sept&&(lvl.fl.c7||0)<2){if(!lvl.fl.c7){lvl.fl.c7=1;lvl.c7t=1.9;note('E. Marte.\nC’est lui.')}return}if(a==='lire'||a==='main'){const o=objet();return o.dit?noteDe(o):o.doc?lire(o.doc):o.fait()}if(a==='wear'){pl.hab=2.6;inp.low=false;sfx.tissu()}else if(a==='out')leave();else if(a==='hide'){const q=nearSpot();if(q.t==='D')inp.low=true;enter(q)}else if(!MO()?.lot)inp.low=!inp.low;hudTick(true)}
+function act(){if(mode!=='play'||sceneGene()||lvl.cine||lvl.car||kill||pl.hab>0||soin_>0)return;const a=action();if(att||plan||mort||face&&face.e!=='releve')return;if(pres()&&NV.sept&&(lvl.fl.c7||0)<2){if(!lvl.fl.c7){lvl.fl.c7=1;lvl.c7t=1.9;note('E. Marte.\nC’est lui.')}return}if(a==='lire'||a==='main'){const o=objet();return o.dit?noteDe(o):o.doc?lire(o.doc):o.fait()}if(a==='wear'){pl.hab=2.6;inp.low=false;sfx.tissu()}else if(a==='out')leave();else if(a==='hide'){const q=nearSpot();if(q.t==='D')inp.low=true;enter(q)}else if(!MO()?.lot)inp.low=!inp.low;hudTick(true)}
 function leave(){[pl.x,pl.y]=pl.back;pl.hid=null;pl.hold=false;pl.push=0;sfx.locker()}
 const pulse=i=>{if(CALM)return .8;const u=(time/2.6+i*.31)%1;return .42+.58*(u<.28?.5-.5*cos(u/.28*PI):.5+.5*cos((u-.28)/.72*PI))};
 function plug(){if(NV.final)return appel();alarm=OUV;t0=time;pw.fill(0);zones();shine(3,DX,34,345);sfx.fuse();hear(boxP[0],boxP[1]+16,9999,'alarm');glitch=.8}
@@ -1249,7 +1249,7 @@ function contact(dt,m){
   if(pl.low&&!pl.sous&&m>.5&&!fuite&&!att&&!face){const q=spots.find(s=>s.t==='D'&&s.front&&abs(pl.x-s.x)<s.w+9&&abs(pl.y-s.y)<16&&(abs(pl.x-s.x)<s.w+3?(s.y-pl.y)*inp.y>.45*m*abs(s.y-pl.y):(s.x-pl.x)*inp.x>.45*m*abs(s.x-pl.x))&&(MO()?.lot||!litAt(...s.front)));if(q&&(pl.gli=(pl.gli||0)+dt)>.2){pl.gli=0;enter(q);return}if(!q)pl.gli=0}
   if(got===3&&alarm<0&&fin<0&&hypot(pl.x-boxP[0],pl.y-boxP[1])<20)plug();}
 function player(dt){{const m=hypot(inp.x,inp.y),n=m>.18?9/m:0;pl.sous=!pl.hid&&(dessous()||n>0&&at(floor((pl.x+inp.x*n)/T),floor((pl.y+inp.y*n)/T))==='_')}BAS=pl.sous;try{return player_(dt)}finally{BAS=false}}
-function player_(dt){if(pl.parti)return;if(lvl.cine)return figurer(dt);if(lvl.car)return caresser(dt);if(att)return attaque(dt);if(soin_>0)return panser(dt);if(face&&face.e!=='releve'||fuite?.f||plan){pl.v=0;pl.mv=max(0,pl.mv-dt*6);pl.near=false;return}if(NV.id&&!pl.hid&&!(pl.hab>0)){const k=tileOf(pl.x,pl.y);if(k>='1'&&k<='9')return traverser(k);if(NV.id==='vs1'&&(fuite||face?.e==='releve')&&abs(pl.x-PORTES[2].x)<27&&pl.y<PORTES[2].y+19)return traverser('2')}
+function player_(dt){if(pl.parti)return;if(lvl.cine)return figurer(dt);if(lvl.car)return caresser(dt);if(att)return attaque(dt);if(soin_>0)return panser(dt);if(face&&face.e!=='releve'||fuite?.f||plan||sceneGene()){pl.v=0;pl.mv=max(0,pl.mv-dt*6);pl.near=false;return}if(NV.id&&!pl.hid&&!(pl.hab>0)){const k=tileOf(pl.x,pl.y);if(k>='1'&&k<='9')return traverser(k);if(NV.id==='vs1'&&(fuite||face?.e==='releve')&&abs(pl.x-PORTES[2].x)<27&&pl.y<PORTES[2].y+19)return traverser('2')}
   if(pl.hab>0){const o=pl.hab,[X,Y]=pend(),k=min(1,dt*5);pl.hab-=dt;pl.x+=(X-pl.x)*k;pl.y+=(Y-pl.y)*k;pl.v=0;pl.mv=max(0,pl.mv-dt*7);pl.low=false;pl.near=false;const e=2.6-pl.hab;pl.cr=.12+.5*max(0,sin(e*4.2))*(e<2.2?1:0);pl.yaw+=clamp(angd(pl.yaw,e<1.5?-PI/2:PI/2),-dt*6,dt*6);
     const hit=c=>o>c&&pl.hab<=c;if(hit(1.7))sfx.tissu();if(hit(1.3)){pl.tenue=lvl.tenue=true;const f=fuses.find(f=>f.vet);if(f){f.on=false;f.pris=true;got++}sfx.fuse()}
     // tout se tait, puis il appelle : c'est ce qu'il cherchait
@@ -1316,7 +1316,7 @@ function step(dt){if(mode==='menu'&&!plan?.v){time+=dt;glitch=max(0,glitch-dt*1.
   for(let i=0;i<vis.length;i++)vis[i]+=(visT[i]-vis[i])*min(1,dt*9);
   if(mode==='menu')return frameCam();
   noir=max(0,noir-dt*2.6);const f=kill?.look?{x:pl.x+kill.side*2,y:pl.y-6}:pl,vw=LOW[0]/Z,vh=LOW[1]/Z;let tx=f.x-vw/2-(lvl.cine?((lvl.cine.z||1)-1)*96:0),ty=f.y-vh*(pas?.34:base[1]>base[0]?.43:.47)-(Z>1?6:0);
-  if(Z===1){tx=PW<=vw?(PW-vw)/2:clamp(tx,0,PW-vw);{const k=glisseCam();if(k&&PW>vw)tx=max(tx,min(lerp(tx,PW+10-vw,k),pl.x-46))}ty=NV.id==='gal'?lerp(cadreY(ty,vh),min(ty,224-vh*(base[1]>base[0]?.75:.86)),clamp((pl.x-400)/170,0,1)):cadreY(ty,vh);if(att&&!att.k&&att.t>2.3&&vw>vh)ty=(pl.y+CLOUE[1]-26)/2-vh/2;const s=net>0?(net--,1):min(1,dt*7);cam[0]=lerp(cam[0],tx,s);cam[1]=lerp(cam[1],ty,s)}else{const s=kill?.tug||0;cam=[tx+kill.side*-5+s*.8,ty]}
+  if(Z===1){tx=PW<=vw?(PW-vw)/2:clamp(tx,0,PW-vw);{const k=glisseCam();if(k){if(PW+10>vw)tx=lerp(tx,PW+10-vw,k);ty=lerp(ty,132-vh*.45,k)}}ty=NV.id==='gal'?lerp(cadreY(ty,vh),min(ty,224-vh*(base[1]>base[0]?.75:.86)),clamp((pl.x-400)/170,0,1)):cadreY(ty,vh);if(att&&!att.k&&att.t>2.3&&vw>vh)ty=(pl.y+CLOUE[1]-26)/2-vh/2;const s=net>0?(net--,1):min(1,dt*7);cam[0]=lerp(cam[0],tx,s);cam[1]=lerp(cam[1],ty,s)}else{const s=kill?.tug||0;cam=[tx+kill.side*-5+s*.8,ty]}
 }
 /* il marche quand le personnage marche, s'arrête quand il s'arrête. Si le personnage se retourne, le néon lâche et il n'y a plus rien. */
 function suit(dt){const P=pas,avance=pl.v>12&&sin(pl.yaw)<.2,dos=sin(pl.yaw)>.3,k=n=>min(1,dt*n);P.t+=dt;ra.jaw=0;ra.hy*=1-k(3);ra.bend*=1-k(4);ra.lc=0;
@@ -1384,7 +1384,7 @@ function absent(dt){if(MO()?.lot&&absentLot(dt))return;const c=NV.couloir;ra.bru
 /* il quitte la pièce au bout d'un moment : la voie est libre, on ne sait pas où il est */
 function sortirRa(){const L=Object.values(PORTES).filter(q=>hypot(q.x-pl.x,q.y-pl.y)>60);if(!L.length)return false;const q=pick(L);ra.st='patrol';ra.spot=null;if(!go(q.x-q.d[0]*8,q.y-q.d[1]*8)||!ra.path.length)return false;ra.sort=q.k;return true}
 function franchir(){const q=PORTES[ra.sort],v=NV.portes[ra.sort][2];q.f=1;sfx.porte();loin();ra.p=v;ra.tour=pl.tenue?rnd(9,17):1e9}
-function portes(dt){for(const k in PORTES){const q=PORTES[k],pr=hypot(q.x-pl.x,q.y-pl.y)<38&&ouverte(k)||!ra.abs&&hypot(q.x-ra.x,q.y-ra.y)<30||(q.f=max(0,(q.f||0)-dt))>0||rep?.k===k;if(pr&&q.o===0&&!NV.nues&&!(NV.id==='hal'&&time-(lvl.gt??-99)<7))sfx.porte();q.nt=max(0,(q.nt||0)-dt);if(!q.nt&&MO()?.lot&&!ouverte(k)&&(inp.x||inp.y)&&inp.x*q.d[0]+inp.y*q.d[1]>.3&&abs((pl.x-q.x)*q.d[0]+(pl.y-q.y)*q.d[1])<16&&abs((pl.x-q.x)*q.d[1]+(pl.y-q.y)*q.d[0])<16){q.nt=1.4;q.coup=max(q.coup||0,.22);burst(.07,190,1.5,.7,0,0,'lowpass');voice(.16,[118,112],.13,0,0,0,.06,'square',420)}if(NV.id==='hal'&&k==='2'&&lvl.gt!=null&&time-lvl.gt<GLISSE+5.2){const a=q.o;q.o=COULISSE(time-lvl.gt-GLISSE);if(a<1&&q.o>=1)burst(.35,72,1.1,1,clamp((272-pl.x)/140,-1,1),0,'lowpass',50)}else q.o=clamp(q.o+(pr?dt*4:-dt*2.6),0,1)}}
+function portes(dt){for(const k in PORTES){const q=PORTES[k],pr=hypot(q.x-pl.x,q.y-pl.y)<38&&ouverte(k)||!ra.abs&&hypot(q.x-ra.x,q.y-ra.y)<30||(q.f=max(0,(q.f||0)-dt))>0||rep?.k===k;if(pr&&q.o===0&&!NV.nues&&!(NV.id==='hal'&&time-(lvl.gt??-99)<7))sfx.porte();q.nt=max(0,(q.nt||0)-dt);if(!q.nt&&MO()?.lot&&!ouverte(k)&&(inp.x||inp.y)&&inp.x*q.d[0]+inp.y*q.d[1]>.3&&abs((pl.x-q.x)*q.d[0]+(pl.y-q.y)*q.d[1])<16&&abs((pl.x-q.x)*q.d[1]+(pl.y-q.y)*q.d[0])<16){q.nt=1.4;q.coup=max(q.coup||0,.22);burst(.07,190,1.5,.7,0,0,'lowpass');voice(.16,[118,112],.13,0,0,0,.06,'square',420)}if(NV.id==='hal'&&k==='2'&&lvl.gt!=null&&time-lvl.gt<GLISSE+2){const a=q.o;q.o=COULISSE(time-lvl.gt-GLISSE);if(a<1&&q.o>=1)burst(.35,72,1.1,1,clamp((272-pl.x)/140,-1,1),0,'lowpass',50)}else q.o=clamp(q.o+(pr?dt*4:-dt*2.6),0,1)}}
 /* ---- premier lot ---- */
 let att=null,face=null,plan=null,gaine=null,lect=null,mort=null,ronron=0,goutte=[0,0];
 const menace=()=>pl.tenue||!!lvl.fl?.blesse;
@@ -1392,7 +1392,7 @@ function reprendreLot(){att=face=gaine=mort=siege=rep=fuite=null;soin_=choc=drap
 const SENSU={};
 function apresPose(){if(SENSU[NV.id])NV.ferme=SENSU[NV.id];}
 const objet=()=>{if(!NV.objets||pl.hid||att||face)return null;let m=null,b=1;for(const o of NV.id==='en1'?[...NV.objets,...CARESSES]:NV.objets){const d=hypot(pl.x-o.x,pl.y-o.y)/o.r;if(d<b&&(!o.si||o.si(lvl.fl))){b=d;m=o}}return m};
-function lancer(){lvl.fl.gene=true;lvl.tg=time;sfx.lanceur();glitch=.35;secousse=1.2;ronron=2.5;if(!lvl.fl.gaine)gaine={t:-5.2};sauver()}
+function lancer(){lvl.fl.gene=true;lvl.tg=time;sfx.lanceur();glitch=.35;secousse=1.2;ronron=2.5;lvl.ci=1;lvl.tp=0;lvl.gt=null;if(!lvl.fl.gaine)gaine={t:-7.4};sauver()}
 /* l'écran montre un lieu où l'on n'est pas encore allé */
 function regarder(){plan={d:0,t:0}}
 function montrer(){const n=NIVEAUX[0].pieces.inc;plan.r=[NV,pl.x,pl.y,pl.yaw];plan.v=true;poser(n);lvl.cams.push({x:92,y:88,lx:88,ly:84,n:''});shot=lvl.cams.length-1;mode='menu';computeVis(88,84,150);vis.set(visT);glitch=1;sfx.stat(.5,.1);$('hud').hidden=true;$('pad').hidden=true;padId=null;inp.x=inp.y=0;frameCam()}
@@ -1551,15 +1551,15 @@ const contacteur=x=>{const p=clamp((x-pl.x)/140,-1,1);burst(.16,95,1.2,1.5,p,0,'
 function electrocuter(){if(mort)return;mort={t:0};why='eau';sfx.arc();sfx.arc();glitch=1.6;secousse=4;noir=0}
 /* le courant est là, la porte non. On arrive au bureau (ou on tarde) : un choc sourd à droite, tout baisse, le gyrophare tourne, puis elle coulisse */
 const gyro=()=>NV.id==='hal'&&!lvl.fl.blesse&&(lvl.fl.cour||lvl.tp>0);
-function appeler(dt){const f=lvl.fl,u=depuisCourant();if(!lvl.tp){const d=hypot(max(0,96-pl.x,pl.x-192),max(0,140-pl.y,pl.y-178));if(u>9.6&&(d<24||pl.x>205&&pl.y>84)||u>24){lvl.tp=1e-6;lvl.gt=time;const p=clamp((272-pl.x)/140,-1,1);burst(.5,64,1.1,1.1,p,0,'lowpass',46);for(let i=0;i<4;i++)burst(1.1,72+i*7,1.6,.28+i*.1,p,.3+i*.42,'lowpass')}return}
-  const o=lvl.tp,h=c=>o<c&&lvl.tp>=c,p=clamp((272-pl.x)/140,-1,1);lvl.tp+=dt;
-  /* un vieux moteur qui repart : long, sourd, il force, il cale un instant, puis il va au bout */
-  if(h(GLISSE)){burst(2.1,135,2,.75,p,0,'bandpass',88);burst(2.2,60,1.3,.9,p,0,'lowpass',52)}if(h(GLISSE+2.3)){burst(2.6,120,2,.8,p,0,'bandpass',78);burst(2.6,58,1.3,.9,p,0,'lowpass',48)}
-  if(h(GLISSE+3.7)){f.cour=true;sauver()}}
-const glisseCam=()=>{if(!gyro()||lvl.gt==null)return 0;const u=time-lvl.gt,S=q=>{q=clamp(q,0,1);return q*q*(3-2*q)};return S((u-.2)/2.7)*(1-S((u-6.4)/2.6))};
-const GLISSE=1.7,COULISSE=t=>t<=0?0:t<1.9?.4*(1-(1-t/1.9)**2):t<2.3?.4:min(1,.4+.6*((t-2.3)/2.6)**1.3);
+const glisseCam=()=>{if(!lvl?.ci||NV.id!=='hal'||mode!=='play')return 0;const u=depuisCourant(),S=q=>{q=clamp(q,0,1);return q*q*(3-2*q)};return S((u-.7)/2.1)*(1-S((u-5.3)/1.5))};
+const DECLIC=3,GLISSE=.45,COULISSE=t=>{const u=clamp(t/1.5,0,1);return u*u*(3-2*u)};
+/* la petite scène du générateur : les lampes reviennent, l'image recule et se décale, la porte coulisse sous le gyrophare. On reprend la main dès que l'image revient */
+const sceneGene=()=>lvl.ci&&NV.id==='hal'&&!plan&&depuisCourant()<5.3;
+function appeler(dt){const f=lvl.fl,p=clamp((272-pl.x)/140,-1,1);if(!lvl.tp){if(depuisCourant()>DECLIC){lvl.tp=1e-6;lvl.gt=time;burst(.5,64,1.1,1.4,p,0,'lowpass',46)}return}
+  const o=lvl.tp,h=c=>o<c&&lvl.tp>=c;lvl.tp+=dt;
+  if(h(GLISSE)){burst(1.5,135,2,.9,p,0,'bandpass',84);burst(1.8,60,1.3,1,p,0,'lowpass',50)}if(h(GLISSE+1.2)){f.cour=true;sauver()}}
 /* le faisceau balaie la salle et porte jusqu'au bureau : on le voit même quand la porte est hors du cadre. Trois taches de lumière le long d'un même rayon */
-const rayon=()=>{const u=CALM?.5:((time-(lvl.gt??0))*.45)%1,a=PI*(.74+.52*u),k=CALM?1:clamp(min(u,1-u)*7,0,1);return[[26,2.5],[70,2.8],[122,1.3]].map(([r,v])=>[262+cos(a)*r,130+sin(a)*r*.8,v*k*clamp((time-(lvl.gt??0))/1.1,0,1)])};
+const rayon=()=>{const u=CALM?.5:((time-(lvl.gt??0))*.45)%1,a=PI*(.74+.52*u),k=CALM?1:clamp(min(u,1-u)*7,0,1);return[[26,2.5],[70,2.8],[122,1.3]].map(([r,v])=>[262+cos(a)*r,130+sin(a)*r*.8,v*k*clamp((time-(lvl.gt??0))/.4,0,1)])};
 function lampePhare(){const X=264,Y=97,on=gyro(),c=cos((time-(lvl.gt??0))*4.2);cad('#050505',X-1,Y-1,12,14);cad('#5a5e5e',X,Y+9,10,3);cad('#8a8e8e',X,Y+9,10,1);cad(on?'#c86414':'#4e3e38',X+1,Y,8,9);if(on)cad(abs(c)>.7?'#ffe9a8':'#ffc050',X+3+(CALM?0:round(c*2)),Y+1,3,7)}
 function scenario(dt){if(lvl.fl.c7===1&&NV.id==='vs1'&&(lvl.c7t=(lvl.c7t??0)-dt)<=0){lvl.fl.c7=2;sfx.locker();secousse=max(secousse,.6)}const f=lvl.fl;repere();if(plan){if(plan.d>0){plan.d-=dt;if(plan.d<=0)montrer()}else if(!plan.v)montrer()}
   if(f.gene&&NV.id!=='vs1'&&(ronron-=dt)<0){ronron=.21;const v=NV.id==='hal'?.32:NV.id==='bou'?.2:NV.id==='inf'&&f.ligne?.24:.07;burst(.24,62,2,v,0,0,'lowpass')}
@@ -1739,7 +1739,7 @@ function mood(dt){if(NV.passage)return ambiance(dt);
   if(mode==='play'&&!kill){const d=hypot(ra.x-pl.x,ra.y-pl.y),ch=hot(),alert=ra.st==='listen'||ra.st==='hunt'||ra.st==='look'||ra.st==='search'||ra.st==='sniff',cov=pl.hid||pl.fern;
     a=ch?1:cov&&d<70?.95:max(exp*.7,alert&&d<220?.4:0,visAt(ra.x,ra.y)>.3?clamp(1-d/170,0,1)*.7:0);b=ch?1:alert?.3:0}
   tens+=(a-tens)*min(1,dt*(a>tens?3:.55));tape+=(b-tape)*min(1,dt*(b>tape?6:.7));
-  if(mode==='play'&&kill?.down)setView(NV.petit?184:VIEW.mort);else if(mode!=='menu'&&!(kill&&mode==='play'))setView((lvl.cine?.z||1)*(1+.09*(PW>LOW[0]*.98?glisseCam():0))*RECUL*lerp(VC(),tr?250:VS_(),tens*tens*(3-2*tens)))}
+  if(mode==='play'&&kill?.down)setView(NV.petit?184:VIEW.mort);else if(mode!=='menu'&&!(kill&&mode==='play'))setView((lvl.cine?.z||1)*(1+(base[1]>base[0]?.2:.04)*glisseCam())*RECUL*lerp(VC(),tr?250:VS_(),tens*tens*(3-2*tens)))}
 const nb=document.createElement('canvas'),ng=nb.getContext('2d');
 const OMBR=new WeakMap(),fantome=(s,n)=>{if(n>=8)return s;let m=OMBR.get(s);if(!m)OMBR.set(s,m=[]);if(m[n])return m[n];const w=s.width,G=s.getContext('2d').getImageData(0,0,w,w),A=G.data,B=s.nm.getContext('2d').getImageData(0,0,w,w),O=A.slice();
   for(let j=1;j<w;j++)for(let i=0;i<w;i++){const o=(j*w+i)*4;if(!O[o+3]||O[o]-O[o+2]>90||O[o]===255&&O[o+1]===64)continue;const ar=!O[o-w*4+3];if(BAYER[(j&3)*4+(i&3)]>=n/8+(n&&ar?.3:0)){A[o+3]=0;B.data[o+3]=0}}

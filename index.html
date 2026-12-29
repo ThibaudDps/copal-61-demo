@@ -75,7 +75,7 @@ dt{opacity:.72}dd{margin:0;text-align:right}
   <div id="view"></div>
   <div class="line" id="cr"><span id="cl"></span><div class="bats" id="cb" role="img" hidden><svg class="bat" viewBox="0 0 14 24" aria-hidden="true"><path d="M4.500 1h5v3h-5z"/><rect x="1.500" y="4" width="11" height="19" /></svg><svg class="bat" viewBox="0 0 14 24" aria-hidden="true"><path d="M4.500 1h5v3h-5z"/><rect x="1.500" y="4" width="11" height="19" /></svg><svg class="bat" viewBox="0 0 14 24" aria-hidden="true"><path d="M4.500 1h5v3h-5z"/><rect x="1.500" y="4" width="11" height="19" /></svg></div></div>
   <h1 id="ti" aria-label="Copal 61">Copal 6<svg aria-hidden="true" viewBox="0 0 60 70" style="width:.6em;height:.7em;vertical-align:baseline;overflow:visible;filter:drop-shadow(0 2px 0 #000)"><path fill="currentColor" d="M27 1.500 33 .5 36.500 2 36 21 36.800 40 36.200 61.500 45 62 52 61.600 53 65 52.300 69.300 38 69.800 22 69.300 11 69.700 10 66 10.700 62 20 61.700 27 62 26.600 42 27.200 26 26.800 13.500 20 18.800 12.500 22.500 9.300 21 8.500 17 12 14.200 19 9.800Z"/></svg></h1>
-  <div id="mt"><button class="go" id="new">Nouvelle partie</button><button class="go" id="chs">Chapitres</button><button class="go" id="opt">Options</button></div>
+  <div id="mt"><button class="go" id="repr" hidden>Reprendre</button><button class="go" id="new">Nouvelle partie</button><button class="go" id="chs">Chapitres</button><button class="go" id="opt">Options</button></div>
   <div id="mc" hidden><button class="go" id="c1">Chapitre 1</button><button class="go" id="c2">Chapitre 2</button><button class="go" id="rec2">Retour</button></div>
   <div id="mo" hidden><button class="go op" id="oson"><span>Son</span><span></span></button><button class="go op" id="ovhs"><span>Effet vidéo</span><span></span></button><button class="go" id="ret">Retour</button></div>
   <div class="row" hidden><button class="go" id="play">Lecture</button><button class="go" id="next" aria-label="Caméra suivante"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 4l11 8-11 8zM17 4h3v16h-3z" fill="currentColor"/></svg></button></div>
@@ -745,14 +745,16 @@ function shoot(parts,yaw,N=104,oy=68,ox=52,rap=0){
   const nb=[-1,1,-N,N],at4=(i,j)=>(BAYER[(j&3)*4+(i&3)]-.5)*.75;
   for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const o=j*N+i;let u=null;if(col[o]){let[m,t]=col[o];if(nb.some(n=>col[o+n]&&dep[o+n]-dep[o]>3.6))t-=1.7;u=RAMP[m][clamp(round(t+(m==='eye'||m==='tooth'?1:at4(i,j))),0,5)]}
     if(u){D[o*4]=u[0];D[o*4+1]=u[1];D[o*4+2]=u[2];D[o*4+3]=255;for(let k=0;k<3;k++)E[o*4+k]=nor[o][k]*127+128;E[o*4+3]=rap?200:255}}
-  const cv=document.createElement('canvas');cv.width=cv.height=N;cv.getContext('2d').putImageData(im,0,0);cv.ox=ox;cv.oy=oy;const nv=document.createElement('canvas');nv.width=nv.height=N;nv.getContext('2d').putImageData(nm,0,0);cv.nm=nv;cv.rap=rap;return cv;
+  const cv=document.createElement('canvas');cv.width=cv.height=N;cv.getContext('2d',{willReadFrequently:true}).putImageData(im,0,0);cv.ox=ox;cv.oy=oy;const nv=document.createElement('canvas');nv.width=nv.height=N;nv.getContext('2d',{willReadFrequently:true}).putImageData(nm,0,0);cv.nm=nv;cv.rap=rap;return cv;
 }
 const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16);
 const FINE={tend:4,flat:4,profil:4,hy:9,ember:5,crest:3,quad:3,gal:3,aile:4,spread:2};
+let poidsC=0;const PLAFOND=9e6,pese=c=>c.width*c.width*(c.rap?4:3),vider=c=>{if(!c)return;c.width=c.height=0;if(c.nm)c.nm.width=c.nm.height=0};
+function liberer(c){poidsC-=pese(c);vider(inkCache.get(c));vider(silC.get(c));for(const f of OMBR.get(c)||[]){if(f)vider(inkCache.get(f));vider(f)}vider(c)}
 function sprite(kind,p,yaw){
   const x=kind==='x',r=kind==='r',D=x?28:r?40:32,d=((round(yaw/TAU*D)%D)+D)%D,q={};let key=kind+d;
   for(const k in p){const n=k==='ph'?x?20:32:16,m=r?FINE[k]||6:3;q[k]=k==='ph'||k==='tail'?((round(p[k]/TAU*n)%n+n)%n)*TAU/n:round(p[k]*m)/m;key+=k+q[k].toFixed(2)}
-  let v=cache.get(key);if(!v){if(cache.size>1100)cache.clear();v=x?shoot(rexParts(q),d/D*TAU,176,112,88):r?shoot(raptorParts(q),d/D*TAU,132,88,66,1):shoot(humanParts(q),d/D*TAU);cache.set(key,v)}return v;
+  let v=cache.get(key);if(v){cache.delete(key);cache.set(key,v)}else{v=x?shoot(rexParts(q),d/D*TAU,176,112,88):r?shoot(raptorParts(q),d/D*TAU,132,88,66,1):shoot(humanParts(q),d/D*TAU);cache.set(key,v);poidsC+=pese(v);while(poidsC>PLAFOND){const[k0,c0]=cache.entries().next().value;cache.delete(k0);liberer(c0)}}return v;
 }
 
 /* ---------- Décor peint une seule fois : chaque surface = une rampe de 6 tons, tramée ---------- */
@@ -1342,7 +1344,9 @@ const rang=()=>ORDRE.filter(n=>n!==5).indexOf(niv)+1;let depuis=0;
 const passer=n=>{depuis=niv;menu(n);begin();glitch=.9;sfx.stat(.5,.12)},apres=()=>{sfx.stat(.4,.1);suivre(depuis===6?0:1)},suivre=n=>{menu(n);begin();net=2;noir=1};
 /* ---- portes : on sort par un mur, on arrive dans le couloir par le mur opposé, et tout reste en l'état derrière soi */
 const placer=(k)=>{const q=PORTES[k];pl.x=q.x-q.d[0]*17;pl.y=q.y-q.d[1]*17;pl.yaw=atan2(-q.d[1],-q.d[0])};
-function sauver(){sauve={fl:{...lvl.fl},tn:lvl.tenue,id:NV.id,x:pl.x,y:pl.y,yaw:pl.yaw,got,pris:fuses.map(f=>f.pris)}}
+const lirePassage=()=>{try{const r=JSON.parse(localStorage.getItem('copal61'));return r&&r.s&&NIVEAUX[r.n]?.pieces?.[r.s.id]?r:null}catch{return null}},oublier=()=>{try{localStorage.removeItem('copal61')}catch{}};
+function sauver(){sauver_();if(MO()?.lot)try{localStorage.setItem('copal61',JSON.stringify({n:niv,s:sauve,g:lvl.sang}))}catch{}}
+function sauver_(){sauve={fl:{...lvl.fl},tn:lvl.tenue,id:NV.id,x:pl.x,y:pl.y,yaw:pl.yaw,got,pris:fuses.map(f=>f.pris)}}
 function reprendre(){if(MO().lot)return reprendreLot();pl.tenue=lvl.tenue;fuses.forEach((f,i)=>f.pris=sauve?sauve.pris[i]:lvl.pris[i]);got=fuses.filter(f=>f.pris).length;ra.tour=1e9;ra.pour=null;ra.reste=9;ra.p=MO().debut;ra.sort=null;
   if(sauve){poser(MO().pieces[sauve.id]);pl.x=sauve.x;pl.y=sauve.y;pl.yaw=sauve.yaw;if(pl.tenue){loin();ra.p=pick(MO().voies[NV.couloir?MO().debut:NV.id]);ra.tour=rnd(9,15)}else loin()}else piles()}
 function loin(){ra.flanc=ra.leve=0;ra.abs=true;ra.x=ra.y=-4000;ra.path=[];ra.goal=null;ra.st='idle';ra.t=1;ra.fz=0;ra.sort=null;ra.z=ra.air=0;exp=0}
@@ -2433,7 +2437,7 @@ function ponton(dt){const B=lvl.fa.br[0];if(!lvl.cine&&mode==='play'&&surPont(pl
 /* il marche seul jusqu'au bord, et regarde */
 function figurer(dt){const C=lvl.cine,X=C.nord?pl.x:308,Y=C.nord?-10:304,d=hypot(X-pl.x,Y-pl.y),v=d<2?0:min(30,d*2.2+6),a=v?atan2(Y-pl.y,X-pl.x):C.t>5.5?-PI*.62:-.25;pl.near=false;pl.run=0;pl.rn=max(0,(pl.rn||0)-dt*4);pl.cr=max(0,(pl.cr||0)-dt*4);if(v){pl.x+=(X-pl.x)/d*v*dt;pl.y+=(Y-pl.y)/d*v*dt;pl.ph+=TAU*v*dt/22}pl.v=v;pl.mv+=((v>4?1:0)-pl.mv)*min(1,dt*7);pl.yaw+=clamp(angd(pl.yaw,a),-dt*2.2,dt*2.2)}
 /* fin de ce qui est construit */
-function finEnclos(){if(master)master.gain.value=volume();lvl.cine=null;lvl.car=null;chap=2;noir=1;mode='win';for(const k of['en','et','er'])$(k).innerHTML='';$('eb').style.display='none';$('eh').textContent='Fin de la démo';$('again').textContent='Retour au titre';sfx.porte();ui()}
+function finEnclos(){if(master)master.gain.value=volume();lvl.cine=null;lvl.car=null;chap=2;oublier();noir=1;mode='win';for(const k of['en','et','er'])$(k).innerHTML='';$('eb').style.display='none';$('eh').textContent='Fin de la démo';$('again').textContent='Retour au titre';sfx.porte();ui()}
 
 /* page du carnet, coincée entre deux planches : trois ans de soleil et d'embruns */
 Object.assign(FEUILLES,{/* l'intérieur de l'armoire à volets : une plaque, un relevé, des mots laissés d'une équipe à l'autre */
@@ -2584,7 +2588,7 @@ function plage(){const[w,h]=LOW;if(ouv.k!==w+'.'+h)rade(w,h);const{hy,mx}=ouv,r=
 function frameCam(){if(!plan?.v&&mode==='menu'){setView(208*RECUL);return}if(plan?.v){setView(150);const c=lvl.cams[shot];cam=[c.x-LOW[0]/2,c.y-LOW[1]/2];return}const c=lvl.cams[shot],H=innerHeight,k=$('cr').getBoundingClientRect().top/H,t=$('ct').getBoundingClientRect().bottom/H;setView(NV.petit?150:VIEW.cam);const w=LOW[0],h=LOW[1];
   // le sujet se place dans la zone libre, entre l'heure et la légende
   cam=[clamp(c.x-w/2,min(0,(PW-w)/2),max(0,PW-w)),clamp(c.y-h*(t+k)/2,-h*t-4,PH+34-h*k)]}
-const menu=(n=niv)=>{if(n!==niv||!MAP)charger(n);pictos();reset();mode='menu';kill=null;ui();showCam(0)},nextCam=d=>{audio();sfx.stat(.12,.05);showCam(shot+d)};
+const menu=(n=niv)=>{if(n!==niv||!MAP)charger(n);pictos();reset();mode='menu';kill=null;$('repr').hidden=!lirePassage();ui();showCam(0)},nextCam=d=>{audio();sfx.stat(.12,.05);showCam(shot+d)};
 $('next').addEventListener('click',()=>nextCam(1));
 addEventListener('keydown',e=>{if(!plan&&mode==='menu'&&!e.repeat&&/^Arrow(Left|Right)$/.test(e.code))nextCam(e.code==='ArrowRight'?1:-1)});
 {const pan=o=>{$('mt').hidden=o;$('mo').hidden=!o;$(o?'oson':'opt').focus({preventScroll:true})},b=(id,f)=>$(id).addEventListener('click',()=>{audio();f();regler()});
@@ -2597,6 +2601,11 @@ let last=0,paused=false;
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden||carnet?AC.suspend():AC.resume();last=0});
 function frame(n){requestAnimationFrame(frame);if(paused)return;const dt=last?min(.05,(n-last)/1000):.016;last=n;step(dt);if(!(kill?.pause&&mode==='play'))draw();present();couture(dt);hudTick();
   if(hum){const d=hypot(ra.x-pl.x,ra.y-pl.y);hum.gain.value=mode==='play'?.05+clamp(1-d/200,0,1)*.09:.04;vent.gain.value=NV.jour?.13+.07*sin(time*.37)+.04*sin(time*.91):0;if(NV.jour)hum.gain.value*=.25;hiss.gain.value=.007+tape*.02+glitch*.05}}
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{initGL();envoyer();circuits()});
+/* geste retour du téléphone parti du bord en pleine partie : le premier ne quitte pas le jeu, deux de suite quittent */
+let garde=false;addEventListener('pointerup',()=>{if(garde||mode==='menu'&&!cin.on)return;try{history.pushState({jeu:1},'');garde=true}catch{}});addEventListener('popstate',()=>{garde=false;inp.hold=false});
+/* reprise après une page rechargée : le dernier passage est gardé dans le téléphone */
+$('repr').addEventListener('click',()=>{const r=lirePassage();if(!r)return;audio();$('repr').blur();menu(r.n);begin();sauve=r.s;reset(false);lvl.sang=r.g||{};mode='play';noir=1;ui()});
 sizeUp();initGL();charger(6);menu();document.fonts?.ready.then(()=>{if(mode==='menu')frameCam()});requestAnimationFrame(frame);
 </script>
 </body>

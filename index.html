@@ -26,6 +26,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 #mute{pointer-events:auto;background:none;border:0;width:44px;height:44px;padding:0;display:grid;place-items:center}
 #pad{position:fixed;width:92px;height:92px;margin:-46px;border:1.5px solid #c3d6b54d;border-radius:50%;pointer-events:none}
 #nub{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#c3d6b580}
+#gui{position:fixed;width:92px;height:92px;margin:-46px;border:1.5px solid #c3d6b58c;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .5s}#gui.on{opacity:1}#gui i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#c3d6b5a6;animation:pouce 2.6s ease-in-out infinite}@keyframes pouce{0%,14%{transform:none}48%,72%{transform:translate(var(--gx,30px),var(--gy,0px))}92%,100%{transform:none}}@media(prefers-reduced-motion:reduce){#gui i{animation:none;transform:translate(var(--gx,30px),var(--gy,0px))}}
 #pad.run{border-color:var(--ink)}#pad.run #nub{background:var(--ink)}
 #clav{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:206px;padding:12px;background:#07100ce6;border:1.5px solid #c3d6b566}#ord{display:flex;justify-content:space-between;margin-bottom:12px}#ord span{display:grid;justify-items:center;gap:6px;width:54px;height:58px}#ord svg{width:30px;height:30px;fill:currentColor}#ord b{font-weight:400;height:22px;border-bottom:1.5px solid #c3d6b566;width:26px;text-align:center}#clav.non{border-color:var(--amber)}#tch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#tch button{height:48px;border:1.5px solid #c3d6b566;background:none;color:var(--ink);padding:0}#tch button:active{background:var(--ink);color:#07100c}@media(max-height:480px){#clav{left:auto;right:96px;transform:none;bottom:14px}#ord{margin-bottom:6px}#ord span{height:52px;gap:2px}#tch{gap:5px}#tch button{height:44px}}
 #btns{position:fixed;right:20px;bottom:34px;width:58px;height:58px;pointer-events:none}
@@ -65,6 +66,7 @@ dt{opacity:.72}dd{margin:0;text-align:right}
 <div id="hud" class="txt" hidden>
   <div id="top"><div id="goal" role="status"><svg class="bat" viewBox="0 0 14 24" aria-hidden="true"><path d="M4.500 1h5v3h-5z"/><rect x="1.500" y="4" width="11" height="19" /></svg><svg class="bat" viewBox="0 0 14 24" aria-hidden="true"><path d="M4.500 1h5v3h-5z"/><rect x="1.500" y="4" width="11" height="19" /></svg><svg class="bat" viewBox="0 0 14 24" aria-hidden="true"><path d="M4.500 1h5v3h-5z"/><rect x="1.500" y="4" width="11" height="19" /></svg></div><span id="cpt" role="timer" hidden></span><button id="mute" aria-label="Couper le son"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></div>
 </div>
+<div id="gui" aria-hidden="true"><i></i></div>
 <div id="pad" hidden><div id="nub"></div></div>
 <div id="clav" class="txt" hidden><div id="ord" role="img"></div><div id="tch"></div></div>
 
@@ -2453,7 +2455,7 @@ function touche(n){if(!auClavier()||nonT>time)return;saisie+=n;sfx.touche();hear
 function pictos(){for(const i of['goal','cb','eb'])$(i).innerHTML=NV.verrou==='cle'?'<svg class="bat cl" viewBox="0 0 26 24" aria-hidden="true"><circle cx="7" cy="12" r="5"/><path d="M12 12h12v5M19 12v4"/></svg>':NV.verrou?'':'<svg class="bat" viewBox="0 0 14 24" aria-hidden="true"><path d="M4.5 1h5v3h-5z"/><rect x="1.5" y="4" width="11" height="19"/></svg><svg class="bat" viewBox="0 0 14 24" aria-hidden="true"><path d="M4.5 1h5v3h-5z"/><rect x="1.5" y="4" width="11" height="19"/></svg><svg class="bat" viewBox="0 0 14 24" aria-hidden="true"><path d="M4.5 1h5v3h-5z"/><rect x="1.5" y="4" width="11" height="19"/></svg>';$('goal').dataset.k=''}
 let lastUi='';
 function ui(){const play=mode==='play'&&!kill;if(!play&&!cin.on)taire();$('hud').hidden=!(mode==='play');$('top').style.visibility=kill?'hidden':'';$('start').hidden=mode!=='menu';$('end').hidden=!(mode==='dead'||mode==='win');if(!play){$('pad').hidden=true;padId=null;inp.x=inp.y=0;inp.run=false}hudTick(true)}
-function hudTick(force){clavier();if(mode!=='play')return;{const c=$('cpt'),n=max(0,ceil(ATTENTE-fin)),t=fin<0?'':String(floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');if(c.textContent!==t){c.textContent=t;c.hidden=!t}}
+function hudTick(force){clavier();guider();if(mode!=='play')return;{const c=$('cpt'),n=max(0,ceil(ATTENTE-fin)),t=fin<0?'':String(floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');if(c.textContent!==t){c.textContent=t;c.hidden=!t}}
   const G=$('goal');if(G.dataset.k!==''+got){G.dataset.k=got;[...G.children].forEach((e,i)=>e.setAttribute('class',i<got?'bat on':'bat'));G.setAttribute('aria-label',etat())}
   $('pad').className=pl.run?'run':''}
 const keys=new Set();
@@ -2466,12 +2468,20 @@ addEventListener('pointerdown',()=>{if(mode==='play'&&kill&&deaths>1&&kill.t>.8)
 const RAY=46,stick=e=>{const x=e.clientX-po[0],y=e.clientY-po[1],d=hypot(x,y),k=min(1,RAY/(d||1));inp.x=x*k/RAY;inp.y=y*k/RAY;inp.run=d>(inp.run?66:84);const q=d>RAY?(RAY+min(26,(d-RAY)*.5))/d:1;$('nub').style.transform=`translate(${x*q}px,${y*q}px)`};
 /* Un tap court agit sur ce que le cadre désigne, où qu'il tombe et avec n'importe quel doigt. Sans rien à portée, on se baisse. Le stick n'apparaît que si le doigt reste ou glisse. */
 const doigts=new Map();
+/* le geste, montré sans un mot : tant que le héros n'a pas marché, un joystick fantôme glisse en bas de l'écran, ou là où l'on vient de taper */
+const gui={su:false,t:0,x:0,y:0,n:0,p:null};
+const aMontrer=()=>!gui.su&&mode==='play'&&!!MO()?.lot&&!kill&&!lect&&!att&&!face&&!carnet&&!lvl.cine;
+function guider(){const G=$('gui'),n=performance.now(),d=min(.1,(n-gui.n)/1000);gui.n=n;if(!gui.su&&aMontrer()){if(hypot(inp.x,inp.y)>.25)gui.t+=d;if(gui.t>.3)gui.su=true}
+  const w=innerWidth,h=innerHeight,on=aMontrer()&&noir<.25&&$('pad').hidden&&!keys.size;if(G.classList.contains('on')!==on){if(on&&!gui.p){gui.x=w>h?w*.2:w/2;gui.y=w>h?h*.74:h*.84}const haut=NV.id==='por';G.style.setProperty('--gx',haut?'0px':'30px');G.style.setProperty('--gy',haut?'-30px':'0px');/* vers là où mène le chemin */G.classList.toggle('on',on)}
+  if(on){const[x,y]=gui.p||[gui.x,gui.y];G.style.left=clamp(x,62,w-62)+'px';G.style.top=clamp(y,62,h-62)+'px'}}
+/* un tap avant le premier pas ne fait rien d'autre que montrer le geste, sous le doigt */
+function guiderIci(q){if(!aMontrer())return false;gui.p=[q.x,q.y];const i=$('gui').firstChild;i.style.animation='none';void i.offsetWidth;i.style.animation='';return true}
 const taper1=()=>{if(att?.k&&mode==='play'&&nt_&&nt_.n>=nt_.T.length&&att.t<NOIR-.4){att.t=att.t<3.4?3.38:att.t<6.4?6.38:NOIR-.4;return}if(mode!=='play'||kill||lect||pl.hid)return;if(!vise()&&(fuite||siege||face||NV.passage&&!NV.id))return;act()};
 const voirPad=()=>{const p=$('pad');p.style.left=po[0]+'px';p.style.top=po[1]+'px';p.hidden=false};
 addEventListener('pointerdown',e=>{if(mode!=='play'||kill||e.target.closest?.('button,#clav'))return;doigts.set(e.pointerId,{x:e.clientX,y:e.clientY,t:performance.now(),m:0});if(padId!==null)return;padId=e.pointerId;po=[e.clientX,e.clientY];stick(e);if(pl.hid||pl.fern){inp.hold=true}setTimeout(()=>{if(padId===e.pointerId&&mode==='play')voirPad()},170)});
 addEventListener('pointermove',e=>{const q=doigts.get(e.pointerId);if(q)q.m=max(q.m,hypot(e.clientX-q.x,e.clientY-q.y));if(e.pointerId===padId){stick(e);if(q&&q.m>9&&$('pad').hidden)voirPad();if(q&&q.m>30)inp.hold=false}});
 const endPad=e=>{if(e.pointerId!==padId)return;padId=null;inp.x=inp.y=0;inp.run=false;inp.hold=false;$('pad').hidden=true};
-addEventListener('pointerup',e=>{const q=doigts.get(e.pointerId);doigts.delete(e.pointerId);endPad(e);if(q&&q.m<12&&performance.now()-q.t<280)taper1()});addEventListener('pointercancel',e=>{doigts.delete(e.pointerId);endPad(e)});
+addEventListener('pointerup',e=>{const q=doigts.get(e.pointerId);doigts.delete(e.pointerId);endPad(e);if(q&&q.m<12&&guiderIci(q))return;if(q&&q.m<12&&performance.now()-q.t<280)taper1()});addEventListener('pointercancel',e=>{doigts.delete(e.pointerId);endPad(e)});
 $('doc').addEventListener('click',fermer);addEventListener('keydown',e=>{if(lect&&!carnet&&!e.repeat&&/Escape|KeyE/.test(e.code)){e.stopImmediatePropagation();fermer()}},true);
 /* photo du casier : deux frères sur une barque, impossibles à distinguer */
 let HOMME;const FLOU=(a,b,k)=>{const q=clamp((a-b)/k+.5,0,1);return q*q*(3-2*q)};

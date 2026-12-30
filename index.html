@@ -440,7 +440,7 @@ const NIVEAUX=[
   circuits:[0,1,2,3].map(n=>({v:()=>ecran(n),L:[[[168,262,115]],[[56,214,115]],[[168,134,115]],[[112,86,150,1.1]]][n]})),
   deco:[{k:'toile',n:0,x:144,y:240,w:3,b:256},{k:'toile',n:1,x:32,y:192,w:3,b:208},{k:'toile',n:2,x:144,y:112,w:3,b:128},{k:'toile',n:3,x:64,y:64,w:6,b:80},{k:'projo',n:0,x:160,y:288,w:1,b:304},{k:'projo',n:1,x:48,y:240,w:1,b:256},{k:'projo',n:2,x:160,y:160,w:1,b:176},{k:'trappe',x:16,y:124,w:2,b:0},{k:'classeurs',x:96,y:320,w:2,b:336},{k:'classeurs',x:160,y:320,w:2,b:336}],
   ferme:{1:f=>f.blesse},
-  objets:[{x:112,y:314,r:17,ic:'lire',dit:'Vides. Il reste les étiquettes,\nde 1985 à 1997.',b:[96,301,128,336]},{x:176,y:214,r:17,ic:'lire',doc:'equipe',b:[160,178,192,204]},{x:34,y:278,r:17,ic:'lire',doc:'affiche',b:[16,242,48,272]}].map(o=>({...o,si:f=>!f.blesse}))},
+  objets:[{x:112,y:314,r:17,ic:'lire',dit:'Vides. Il reste les étiquettes,\nde 1985 à 1997.',b:[96,301,128,336]},{x:176,y:214,r:17,ic:'lire',dit:'Tout est rayé de noir,\nsauf les dates.',b:[160,178,192,204]},{x:34,y:278,r:17,ic:'lire',doc:'affiche',b:[16,242,48,272]}].map(o=>({...o,si:f=>!f.blesse}))},
  cha:{bas:[143,78,177,152],lieu:'Bâtiment A, sous-sol',vue:185,h:81600,map:[
 '####22############',
 '###....###########',
@@ -2309,7 +2309,7 @@ Object.assign(DEC,{
   const w=round(23*(1-e));for(const s of[0,1]){const q=(a,b)=>s?75-a-b:29+a;if(w>1){cr('#4a5c50',q(0,w),3,w,20);for(let i=0;i<6;i++)cr('#33433a',q(0,w),5+i*3,w,1);cr('#8a9a86',q(0,w),3,w,1);if(w>8)cr('#c9c2a4',q(w-3,2),12,2,3)}else cr('#8a9a86',q(0,2),3,2,20);if(e>.3){const v=round(12*e);cr('#3a4a40',s?76:28-v,1,v,23);cr('#5c6e60',s?76:28-v,1,v,1)}}
   // cirés, étagère, seau, botte
   if(u<.5||1){cr('#1a1410',4,2,10,2);cr('#54644e',4,4,5,15);cr('#3e4c3c',7,5,2,14);cr('#5c6458',10,4,4,13)}
-  cad('#1a1410',303,480,18,17);cad('#7a5e40',304,481,16,3);cad('#4c3a28',304,484,16,12);cad('#2c3438',306,474,6,8);cad('#5a666a',306,474,6,1);cad('#22262a',314,472,4,9);cad('#22262a',314,479,6,3);cad('#4c565c',314,472,1,8)},
+  cad('#1a1410',303,480,18,17);cad('#7a5e40',304,481,16,3);cad('#4c3a28',304,484,16,12);cad('#2c3438',306,474,6,8);cad('#5a666a',306,474,6,1);cad('#22262a',314,472,4,9);cad('#22262a',314,479,6,3);cad('#4c565c',314,472,1,8);/* la photo de l'équipe, punaisée sur la caisse */cad('#0c1210',304,484,16,12);cad('#dcdccc',305,485,14,10);cad('#5c7466',306,486,12,6);for(let i=0;i<4;i++){cad('#141c1a',307+i*3,488,2,4);cad('#141c1a',307+i*3,487,1,1);cad('#141c1a',307+i*3,493,1,1)}cad('#f0f0e0',311,484,2,1)},
  table:(x,y)=>{cad('#0c1014',383,489,18,25);cad('#8a6a46',384,490,16,15);cad('#b08a5c',384,490,16,1);cad('#4c3826',384,505,16,8);if(!lvl.fl.carnet1){cad('#a8a492',384,493,9,8);cad('#34384a',385,495,6,1);cad('#34384a',385,497,7,1);cad('#34384a',385,499,5,1)}cad('#2c3438',394,493,4,4);cad('#c8ccc0',394,492,4,2);
   // jumelles posées près de la fente
   cad('#14181a',394,501,5,3);cad('#0e1c24',399,482,6,22);cad('#9ab4b4',401,484,2,18)},
@@ -2325,7 +2325,7 @@ Object.assign(DEC,{
 DEC.rien=()=>{};
 const ENCLOS={lieu:'Enclos 1, cohabitation',matin:true,jour:true,amb:3,h:84240,vue:420,vc:236,map:carteEnclos(),lamps:[],src:[],fern:[],ferme:{},nues:'1',sens:{1:'o'},
  deco:[...FOUG.map(([x,y,s],n)=>({k:'fougere',x:x-20,y:y-10,w:3,b:y,cx:x,s,n:n%4})),...ROCS.map(([x,y,s])=>({k:'roc',x:x-16,y:y-16,w:2,b:y+7,cx:x,s})),{k:'lampadaire',x:LAMPE[0]-8,y:LAMPE[1]-8,w:1,b:LAMPE[1]},{k:'vantail',n:1,x:200,y:34,w:5,b:50},{k:'vantail',n:0,x:200,y:130,w:5,b:146},{k:'cage',x:200,y:130,w:5,b:146.5},{k:'fondAbri',x:304,y:470,w:6,b:481},{k:'table',x:384,y:496,w:1,b:513},{k:'abri',x:288,y:528,w:8,b:544},{k:'rien',x:0,y:0,w:1,b:0}],
- objets:[{x:352,y:492,r:21,ic:'main',si:f=>!f.volets,fait:()=>volets(),b:[327,458,377,484]},{x:352,y:492,r:21,ic:'lire',si:f=>f.volets&&time-(lvl.tv??-9)>.6,doc:'tableau',b:[327,458,377,484]},{x:378,y:507,r:15,ic:'lire',si:f=>!f.carnet1,doc:'carnet1',b:[382,491,395,502]},
+ objets:[{x:352,y:492,r:21,ic:'main',si:f=>!f.volets,fait:()=>volets(),b:[327,458,377,484]},{x:352,y:492,r:21,ic:'lire',si:f=>f.volets&&time-(lvl.tv??-9)>.6,doc:'tableau',b:[327,458,377,484]},{x:313,y:510,r:19,ic:'lire',doc:'equipe',b:[304,484,320,496]},{x:378,y:507,r:15,ic:'lire',si:f=>!f.carnet1,doc:'carnet1',b:[382,491,395,502]},
   {x:362,y:712,r:30,ic:'lire',dit:'Une empreinte.\nJe tiendrais couché dedans.',b:[330,690,394,734]}]};
 const volets=()=>{lvl.fl.volets=1;lvl.tv=time;sfx.cadre(.35);burst(.5,240,5,.3,0,.05,'bandpass',150);sauver()};
 const dansAbri=()=>pl.x>300&&pl.x<404&&pl.y>470&&pl.y<540;
@@ -2642,8 +2642,8 @@ FEUILLES.equipe=()=>{const w=236,h=206,c=papier(w,h,[214,212,196],(x,y)=>bord(x,
  G.putImageData(I,10,10);
  // la légende : le nom passé au noir, le numéro dessous
  ['02','05','07','04'].forEach((n,i)=>{const X=10+Q[i][0],l=[34,28,31,38][i];for(let y=0;y<8;y++)for(let x=-l/2|0;x<l/2;x++)if(hash(x>>2,y+i*9)<(y<1||y>6?.6:1))R3(G,[24,25,22],X+x,128+y);ecrit(G,n,X,152,14,'#1b1d18','center')});
- trait(G,'#8a8878',12,162,w-24,1);ecrit(G,'Équipe de soins, enclos 4',12,178,12);ecrit(G,'21/04/1997',12,194,12);return c};
-MISE.equipe='<p>Photographie. Équipe de soins, enclos 4, 21/04/1997. Quatre personnes en gilet, à contre-jour. Les noms sont rayés. Numéros : 02, 05, 07, 04.</p>';
+ trait(G,'#8a8878',12,162,w-24,1);ecrit(G,'Équipe de soins',12,178,12);ecrit(G,'21/04/1997',12,194,12);return c};
+MISE.equipe='<p>Photographie. Équipe de soins, 21/04/1997. Quatre personnes en gilet, à contre-jour. Les noms sont rayés. Numéros : 02, 05, 07, 04.</p>';
 /* numéros peints sur les portes, tous de la même main */
 const CHIF=['01110100011000110001100011000101110','00100011000010000100001000010001110','01110100010000100010001000100011111','11110000010000101110000010000111110','00010001100101010010111110001000010','11111100001111000001000011000101110','01110100001000011110100011000101110','11111000010001000100010000100001000','01110100011000101110100011000101110','01110100011000101111000010000101110'],
  numero=(x,y,n)=>[...String(n).padStart(2,'0')].forEach((c,i)=>{for(let k=0;k<35;k++)if(CHIF[+c][k]==='1')cad((k*7+n*3)%11?'#d4d8d0':'#8e948c',x+2+i*6+k%5,y+(k/5|0),1,1)}),
